@@ -1,0 +1,84 @@
+{
+  "incident_title": "Database Connection Pool Exhaustion",
+  "incident_severity": "high",
+  "started_at": "2024-01-15T10:00:00Z",
+  "service": "api-gateway",
+  "logs": [
+    {
+      "timestamp": "2024-01-15T10:00:00Z",
+      "level": "ERROR",
+      "message": "Database connection pool exhausted",
+      "service": "api-gateway",
+      "metadata": {
+        "pool_size": 100,
+        "active_connections": 100
+      }
+    },
+    {
+      "timestamp": "2024-01-15T10:01:00Z",
+      "level": "ERROR",
+      "message": "Timeout waiting for database connection after 30 seconds",
+      "service": "api-gateway",
+      "metadata": {
+        "timeout_seconds": 30
+      }
+    },
+    {
+      "timestamp": "2024-01-15T10:02:00Z",
+      "level": "CRITICAL",
+      "message": "HTTP 500 error rate spiking to 15%",
+      "service": "api-gateway",
+      "metadata": {
+        "error_rate": "15%"
+      }
+    }
+  ],
+  "alerts": [
+    {
+      "timestamp": "2024-01-15T10:00:30Z",
+      "title": "High API error rate detected",
+      "description": "Error rate exceeded 5% threshold",
+      "severity": "high",
+      "source": "datadog",
+      "service": "api-gateway",
+      "tags": {
+        "environment": "production",
+        "region": "us-east-1"
+      }
+    },
+    {
+      "timestamp": "2024-01-15T10:02:00Z",
+      "title": "Database connection pool near capacity",
+      "description": "Connection pool usage at 95%",
+      "severity": "critical",
+      "source": "prometheus",
+      "service": "database-primary",
+      "tags": {
+        "environment": "production"
+      }
+    }
+  ],
+  "metrics": {
+    "db_connection_pool_usage": [
+      {"timestamp": "2024-01-15T10:00:00Z", "value": 70, "labels": {}},
+      {"timestamp": "2024-01-15T10:01:00Z", "value": 80, "labels": {}},
+      {"timestamp": "2024-01-15T10:02:00Z", "value": 95, "labels": {}},
+      {"timestamp": "2024-01-15T10:03:00Z", "value": 100, "labels": {}},
+      {"timestamp": "2024-01-15T10:04:00Z", "value": 100, "labels": {}}
+    ],
+    "http_error_rate": [
+      {"timestamp": "2024-01-15T10:00:00Z", "value": 0.5, "labels": {}},
+      {"timestamp": "2024-01-15T10:01:00Z", "value": 5.2, "labels": {}},
+      {"timestamp": "2024-01-15T10:02:00Z", "value": 15.8, "labels": {}},
+      {"timestamp": "2024-01-15T10:03:00Z", "value": 12.3, "labels": {}},
+      {"timestamp": "2024-01-15T10:04:00Z", "value": 8.1, "labels": {}}
+    ],
+    "api_latency_p99": [
+      {"timestamp": "2024-01-15T10:00:00Z", "value": 150, "labels": {}},
+      {"timestamp": "2024-01-15T10:01:00Z", "value": 450, "labels": {}},
+      {"timestamp": "2024-01-15T10:02:00Z", "value": 2800, "labels": {}},
+      {"timestamp": "2024-01-15T10:03:00Z", "value": 5200, "labels": {}},
+      {"timestamp": "2024-01-15T10:04:00Z", "value": 1900, "labels": {}}
+    ]
+  }
+}

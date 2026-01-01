@@ -1,0 +1,30 @@
+[
+  {
+    "timestamp": "2024-01-15T10:00:00Z",
+    "level": "ERROR",
+    "message": "Database connection pool exhausted",
+    "service": "api-gateway",
+    "metadata": {
+      "pool_size": 100,
+      "active_connections": 100
+    }
+  },
+  {
+    "timestamp": "2024-01-15T10:01:00Z",
+    "level": "ERROR",
+    "message": "Timeout waiting for database connection",
+    "service": "api-gateway",
+    "metadata": {
+      "timeout_seconds": 30
+    }
+  },
+  {
+    "timestamp": "2024-01-15T10:02:00Z",
+    "level": "CRITICAL",
+    "message": "HTTP 500 errors spiking",
+    "service": "api-gateway",
+    "metadata": {
+      "error_rate": "15%"
+    }
+  }
+]

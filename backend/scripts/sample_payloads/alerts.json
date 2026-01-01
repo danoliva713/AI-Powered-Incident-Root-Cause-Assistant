@@ -1,0 +1,25 @@
+[
+  {
+    "timestamp": "2024-01-15T10:00:30Z",
+    "title": "High API error rate detected",
+    "description": "Error rate exceeded 5% threshold",
+    "severity": "high",
+    "source": "datadog",
+    "service": "api-gateway",
+    "tags": {
+      "environment": "production",
+      "region": "us-east-1"
+    }
+  },
+  {
+    "timestamp": "2024-01-15T10:02:00Z",
+    "title": "Database connection pool near capacity",
+    "description": "Connection pool usage at 95%",
+    "severity": "critical",
+    "source": "prometheus",
+    "service": "database-primary",
+    "tags": {
+      "environment": "production"
+    }
+  }
+]
